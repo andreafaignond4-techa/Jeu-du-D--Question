@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Jeu du Dé-Question pour le couple</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    height: 100vh;
+    background-color: #ffe6f0;
+    margin: 0;
+  }
+  .dice {
+    font-size: 5em;
+    cursor: pointer;
+    margin: 20px;
+    user-select: none;
+    transition: transform 0.2s;
+  }
+  .dice:hover {
+    transform: scale(1.1);
+  }
+  #question {
+    font-size: 1.5em;
+    margin-top: 20px;
+    text-align: center;
+    width: 80%;
+    line-height: 1.6;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  .name-inputs {
+    margin: 10px;
+  }
+  input {
+    padding: 5px;
+    margin: 5px;
+    font-size: 1em;
+  }
+  button {
+    padding: 5px 10px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-left: 5px;
+  }
+</style>
+</head>
+<body>
+
+<h1 id="title">🎲 Jeu du Dé-Question 🎲</h1>
+
+<div class="name-inputs">
+  <label>Joueur 1 : <input type="text" id="player1" placeholder="Mme MIERE"></label>
+  <label>Joueur 2 : <input type="text" id="player2" placeholder="Mr MIERE"></label>
+  <button id="setNames">Valider</button>
+</div>
+
+<div class="dice" id="dice">🎲</div>
+<div id="question">Clique sur le dé pour obtenir une question !</div>
+
+<script>
+const dice = document.getElementById('dice');
+const questionDisplay = document.getElementById('question');
+const title = document.getElementById('title');
+
+let player1 = "Mme MIERE";
+let player2 = "Mr MIERE";
+
+document.getElementById('setNames').addEventListener('click', () => {
+  const input1 = document.getElementById('player1').value.trim();
+  const input2 = document.getElementById('player2').value.trim();
+  if(input1) player1 = input1;
+  if(input2) player2 = input2;
+  title.innerText = `🎲 Jeu du Dé-Question pour ${player1} & ${player2} 🎲`;
+});
+
+const questions = [
+  `Quel est ton souvenir d’enfance préféré, ${player1} ?`,
+  `Quelle est ta plus grande peur, ${player1} ?`,
+  `Si tu pouvais changer quelque chose dans ton passé, ${player1}, ce serait quoi ?`,
+  `Quel est ton rêve secret que tu n’as jamais partagé, ${player1} ?`,
+  `Quelle est ta plus grande fierté, ${player1} ?`,
+  
+  `Qu’est-ce qui te fait te sentir aimé(e), ${player1} ?`,
+  `Comment sais-tu que tu es amoureux(se), ${player1} ?`,
+  `Quelle est la chose que tu apprécies le plus chez ${player2}, ${player1} ?`,
+  `Qu’est-ce que tu voudrais que ${player2} fasse plus souvent pour toi, ${player1} ?`,
+  `Quelle est ta définition d’une relation saine, ${player1} ?`,
+  
+  `Comment réagis-tu quand tu es en colère ou frustré(e), ${player1} ?`,
+  `Préfères-tu parler immédiatement d’un problème ou prendre du recul, ${player1} ?`,
+  `Quelle est la meilleure façon pour ${player2} de t’aider quand tu es stressé(e), ${player1} ?`,
+  `Qu’est-ce qui pourrait vous faire grandir ensemble dans votre relation, ${player1} ?`,
+  
+  `Quels sont tes objectifs dans la vie, ${player1} ?`,
+  `Quelles valeurs sont les plus importantes pour toi dans un couple, ${player1} ?`,
+  `Comment imagines-tu votre futur ensemble, ${player1} ?`,
+  `Quelle importance accordes-tu à la famille ou aux amis dans ta vie, ${player1} ?`,
+  `Préfères-tu la stabilité ou l’aventure, ${player1} ?`,
+  
+  `Quel est ton film ou série préféré que tu pourrais regarder encore et encore, ${player1} ?`,
+  `Quelle est ton activité idéale pour un weekend ensemble, ${player1} ?`,
+  `Si vous deviez partir en voyage demain, où iriez-vous, ${player1} ?`,
+  `Quel est ton plat préféré que tu aimerais que ${player2} te cuisine, ${player1} ?`,
+  `Quelle est la chose la plus drôle ou embarrassante qui te soit arrivée, ${player1} ?`
+];
+
+dice.addEventListener('click', () => {
+  dice.innerText = "🎲";
+  setTimeout(() => {
+    const randomIndex = Math.floor(Math.random() * questions.length);
+    questionDisplay.innerText = questions[randomIndex];
+  }, 150);
+});
+</script>
+
+</body>
+</html>
